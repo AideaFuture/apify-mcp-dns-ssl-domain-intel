@@ -1,0 +1,97 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "domain": {
+      "type": "string",
+      "description": "Normalized public FQDN audited."
+    },
+    "status": {
+      "type": "string",
+      "description": "Audit status: ok, blocked, or error."
+    },
+    "domainHealthScore": {
+      "type": "integer",
+      "description": "Composite domain health score (0 to 100)."
+    },
+    "grade": {
+      "type": "string",
+      "description": "Composite letter grade (A to F)."
+    },
+    "riskLevel": {
+      "type": "string",
+      "description": "Overall risk classification: low, medium, high, or critical."
+    },
+    "emailSecurityScore": {
+      "type": "integer",
+      "description": "Email security score (0 to 100) based on SPF, DMARC, MTA-STS, BIMI, and CAA."
+    },
+    "emailGrade": {
+      "type": "string",
+      "description": "Email security letter grade (A to F)."
+    },
+    "providers": {
+      "type": "object",
+      "description": "Detected DNS, email, and hosting/CDN providers."
+    },
+    "dns": {
+      "type": "object",
+      "description": "Resolved A, AAAA, MX, NS, CAA, and TXT record summaries plus DoH resolver used."
+    },
+    "emailSecurity": {
+      "type": "object",
+      "description": "Parsed SPF, DMARC, MTA-STS, BIMI, and CAA evaluation objects."
+    },
+    "tls": {
+      "type": "object",
+      "description": "TLS certificate validity, issuer, SANs, days remaining, protocol, and cipher."
+    },
+    "securityTxt": {
+      "type": "object",
+      "description": "RFC 9116 /.well-known/security.txt findings (found, expired, contacts, expires)."
+    },
+    "issues": {
+      "type": "array",
+      "description": "Machine-readable misconfiguration/risk codes and explanations."
+    },
+    "recommendations": {
+      "type": "array",
+      "description": "Actionable remediation guidance."
+    },
+    "tokenOptimizedMarkdown": {
+      "type": "string",
+      "description": "Compact single-line Markdown digest for AI agents and MCP replies."
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Domain Security & DNS Intel",
+      "transformation": {
+        "fields": [
+          "domain",
+          "status",
+          "domainHealthScore",
+          "grade",
+          "emailSecurityScore",
+          "riskLevel",
+          "providers",
+          "tls",
+          "issues"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "domain": { "label": "Domain", "format": "text" },
+          "status": { "label": "Status", "format": "text" },
+          "domainHealthScore": { "label": "Score", "format": "number" },
+          "grade": { "label": "Grade", "format": "text" },
+          "emailSecurityScore": { "label": "Email Score", "format": "number" },
+          "riskLevel": { "label": "Risk", "format": "text" },
+          "providers": { "label": "Providers", "format": "object" },
+          "tls": { "label": "TLS", "format": "object" },
+          "issues": { "label": "Issues", "format": "array" }
+        }
+      }
+    }
+  }
+}
