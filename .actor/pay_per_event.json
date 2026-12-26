@@ -1,0 +1,18 @@
+[
+  {
+    "actor-start": {
+      "eventTitle": "Actor run start",
+      "eventDescription": "Flat base fee to initialize the zero-browser runtime.",
+      "eventPriceUsd": 0.001,
+      "isPrimaryEvent": false
+    }
+  },
+  {
+    "domain-audited": {
+      "eventTitle": "Domain DNS, email & TLS audit completed",
+      "eventDescription": "Charged once per successfully audited public domain returning DNS/provider intel, SPF/DMARC/CAA email score, TLS certificate diagnostics, and security.txt status. SSRF-blocked, invalid, or failed lookups are never charged.",
+      "eventPriceUsd": 0.01,
+      "isPrimaryEvent": true
+    }
+  }
+]
