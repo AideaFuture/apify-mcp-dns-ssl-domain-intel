@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "name": "apify-mcp-dns-ssl-domain-intel",
+  "title": "MCP DNS, Email Security (SPF/DMARC/BIMI/CAA), TLS & security.txt Intel",
+  "description": "Zero-browser MCP tool for auditing public domains via DoH DNS, cloud/email provider fingerprinting, RFC 7208/7489 email deliverability & security scoring, native TLS certificate inspection, and RFC 9116 security.txt checks.",
+  "pricing": {
+    "model": "pay-per-event",
+    "currency": "USD",
+    "events": [
+      { "name": "actor-start", "priceUsd": 0.001 },
+      { "name": "domain-audited", "priceUsd": 0.01 }
+    ]
+  },
+  "tools": [
+    {
+      "name": "audit_domain_intel",
+      "description": "Audit one or more public domains for DNS records, cloud/email providers, SPF/DMARC/MTA-STS/BIMI/CAA email security score, TLS certificate health, and RFC 9116 security.txt.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domains": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Public domains or URLs to inspect."
+          },
+          "checkTls": { "type": "boolean", "default": true },
+          "checkSecurityTxt": { "type": "boolean", "default": true },
+          "concurrency": { "type": "integer", "default": 5 },
+          "timeoutMs": { "type": "integer", "default": 6000 },
+          "includeMarkdownSummary": { "type": "boolean", "default": true }
+        },
+        "required": ["domains"]
+      }
+    }
+  ]
+}
