@@ -1,0 +1,34 @@
+{
+  "name": "apify-mcp-dns-ssl-domain-intel",
+  "version": "1.0.0",
+  "description": "Zero-browser, zero-dependency Apify Actor & MCP tool for domain intelligence: DoH DNS records (A/AAAA/MX/TXT/NS/CAA/DMARC/MTA-STS/BIMI), cloud/email provider fingerprinting, RFC 7208/7489 email security scoring, native TLS certificate inspection, and RFC 9116 security.txt checks.",
+  "type": "module",
+  "license": "MIT",
+  "author": "AideaFuture",
+  "main": "src/main.mjs",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/main.mjs",
+    "local": "node src/main.mjs --local",
+    "test": "node --test test/domain-intel.test.mjs",
+    "check": "node --check src/domain-guard.mjs && node --check src/doh-client.mjs && node --check src/provider-fingerprinter.mjs && node --check src/email-security.mjs && node --check src/tls-and-securitytxt.mjs && node --check src/auditor.mjs && node --check src/main.mjs && node --check test/domain-intel.test.mjs"
+  },
+  "keywords": [
+    "apify",
+    "mcp",
+    "dns",
+    "doh",
+    "ssl",
+    "tls",
+    "spf",
+    "dmarc",
+    "bimi",
+    "caa",
+    "security-txt",
+    "domain-intelligence",
+    "zero-dependency",
+    "ai-agent"
+  ]
+}
