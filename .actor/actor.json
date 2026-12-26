@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "apify-mcp-dns-ssl-domain-intel",
+  "title": "MCP DNS, Email Security (SPF/DMARC/BIMI/CAA), TLS & security.txt Intel",
+  "description": "Zero-browser, zero-dependency Apify Actor & MCP tool that audits any public domain via DoH (Cloudflare/Google DNS) + native Node TLS + RFC 9116 security.txt. Detects cloud/email providers, SPF/DMARC misconfigurations, CAA rules, expiring certificates, and TLS downgrades in compact (<2.5 KB) JSON.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "js-start"
+  },
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}
