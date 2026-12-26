@@ -1,0 +1,58 @@
+{
+  "title": "MCP DNS, SSL & Domain Intel Input",
+  "description": "Audit public domains or URLs via DoH DNS, SPF/DMARC/MTA-STS/BIMI/CAA email security analysis, native TLS inspection, and RFC 9116 security.txt discovery.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "domains": {
+      "title": "Domains or URLs",
+      "type": "array",
+      "description": "List of public domains (e.g. 'cloudflare.com', 'github.com') or URLs to inspect. Private IPs, localhost, and raw IP literals are strictly blocked.",
+      "editor": "stringList",
+      "default": ["github.com"],
+      "prefill": ["github.com"]
+    },
+    "checkTls": {
+      "title": "Inspect Live TLS Certificate (port 443)",
+      "type": "boolean",
+      "description": "Connect to the SSRF-validated public IP over TLS port 443 to verify certificate chain, SANs, expiry, and TLS protocol version.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "checkSecurityTxt": {
+      "title": "Fetch /.well-known/security.txt (RFC 9116)",
+      "type": "boolean",
+      "description": "Check for a valid RFC 9116 security.txt disclosure file and parse Contact/Expires metadata.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "concurrency": {
+      "title": "Domain Concurrency",
+      "type": "integer",
+      "description": "Maximum number of domains audited in parallel.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 15,
+      "default": 5,
+      "prefill": 5
+    },
+    "timeoutMs": {
+      "title": "Per-Probe Timeout (ms)",
+      "type": "integer",
+      "description": "Timeout in milliseconds for each DoH, TLS, and security.txt probe.",
+      "editor": "number",
+      "minimum": 1000,
+      "maximum": 20000,
+      "default": 6000,
+      "prefill": 6000
+    },
+    "includeMarkdownSummary": {
+      "title": "Include Agent-Ready Markdown Summary",
+      "type": "boolean",
+      "description": "Include a compact tokenOptimizedMarkdown summary line for LLM context windows.",
+      "editor": "checkbox",
+      "default": true
+    }
+  },
+  "required": ["domains"]
+}
